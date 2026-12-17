@@ -1,0 +1,15 @@
+.tools/
+.npm-cache/
+.git/
+node_modules/
+frontend/node_modules/
+frontend/dist/
+backend/node_modules/
+backend/dist/
+data/
+.env
+*.log
+*.pdf
+antigravity.md
+architecture.md
+nano_banana.md

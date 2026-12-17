@@ -1,0 +1,591 @@
+.paintings-page {
+  min-height: calc(100vh - 100px);
+  padding-top: calc(var(--nav-height) + clamp(36px, 6vw, 72px));
+  padding-bottom: clamp(72px, 9vw, 128px);
+  background-color: var(--bg-gallery);
+}
+
+.paintings-head {
+  max-width: 600px;
+  margin-bottom: clamp(28px, 4.5vw, 44px);
+}
+
+.paintings-head__eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+}
+
+.paintings-head__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 500;
+  color: var(--ink-indigo);
+  margin: 0 0 12px;
+}
+
+.paintings-head__lead {
+  color: var(--ink-secondary);
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+/* Toolbar: Series filter + Hall / Catalog switcher */
+.paintings-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  margin-bottom: clamp(44px, 6vw, 76px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.paintings-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.paintings-filter-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition:
+    color 240ms ease,
+    background-color 240ms ease,
+    border-color 240ms ease;
+}
+
+.paintings-filter-btn:hover {
+  color: var(--ink-primary);
+  border-color: var(--border-hairline);
+}
+
+.paintings-filter-btn--active {
+  color: var(--ink-indigo);
+  background: rgba(29, 75, 99, 0.08);
+  border-color: rgba(29, 75, 99, 0.22);
+}
+
+.paintings-view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 99px;
+  background: rgba(35, 37, 42, 0.05);
+  margin-left: auto;
+}
+
+.paintings-view-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.paintings-view-btn:hover {
+  color: var(--ink-primary);
+}
+
+.paintings-view-btn--active {
+  background: var(--bg-paper);
+  color: var(--ink-indigo);
+  box-shadow: 0 1px 4px rgba(28, 30, 34, 0.08);
+}
+
+/* Shared canvas frame with soft gallery wall shadow */
+.painting-work__trigger {
+  display: block;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  overflow: hidden;
+  cursor: zoom-in;
+  box-shadow:
+    0 14px 36px rgba(28, 30, 34, 0.09),
+    0 2px 6px rgba(28, 30, 34, 0.05);
+  transition: box-shadow 500ms var(--ease-calm);
+}
+
+.painting-work__trigger:hover {
+  box-shadow:
+    0 18px 44px rgba(28, 30, 34, 0.13),
+    0 4px 10px rgba(28, 30, 34, 0.07);
+}
+
+.painting-work__img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 76vh;
+  object-fit: contain;
+  transition: transform 700ms var(--ease-calm);
+}
+
+.painting-work__trigger:hover .painting-work__img {
+  transform: scale(1.012);
+}
+
+/* Exhibition Hall ("Зал") */
+.hall-flow {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(68px, 9vw, 128px);
+}
+
+/* 1. Solo portrait / square showcase with museum placard */
+.hall-solo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.65fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: end;
+}
+
+.hall-solo--reversed {
+  grid-template-columns: minmax(240px, 0.65fr) minmax(0, 1.15fr);
+}
+
+.hall-solo--reversed .hall-solo__canvas {
+  order: 2;
+  justify-self: end;
+}
+
+.hall-solo--reversed .hall-placard {
+  order: 1;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.hall-solo__canvas {
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.hall-placard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 6px;
+}
+
+.hall-placard__num {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+}
+
+.hall-placard__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.22;
+  color: var(--ink-primary);
+  margin: 0 0 6px;
+}
+
+.hall-placard__series {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.hall-placard__note {
+  margin: 16px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  max-width: 36ch;
+  white-space: pre-wrap;
+}
+
+.hall-placard__actions {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hall-action-link {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0 0 2px;
+  border-bottom: 1px solid rgba(29, 75, 99, 0.3);
+  color: var(--ink-indigo);
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 260ms ease, color 260ms ease;
+}
+
+.hall-action-link:hover {
+  border-bottom-color: var(--ink-indigo);
+  color: var(--accent-plum);
+}
+
+/* 2. Panoramic landscape showcase */
+.hall-panorama {
+  margin: 0 auto;
+  width: fit-content;
+  max-width: min(980px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hall-panorama .painting-work__img {
+  max-height: 74vh;
+}
+
+.hall-panorama__caption {
+  margin-top: 16px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+
+.hall-panorama__title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.hall-panorama__num {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hall-panorama__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.68rem);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.hall-panorama__series {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.hall-panorama__note {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+}
+
+/* 3. Diptych pair for two consecutive works */
+.hall-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  align-items: end;
+}
+
+.hall-pair__item {
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hall-pair__item .painting-work__img {
+  max-height: 62vh;
+}
+
+.work-caption-stack {
+  margin-top: 14px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.work-caption-stack__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.work-caption-stack__num {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.work-caption-stack__title {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.work-caption-stack__series {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+/* Catalog ("Каталог") view */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 48px 34px;
+  align-items: end;
+}
+
+.catalog-item {
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.catalog-item .painting-work__img {
+  max-height: 320px;
+}
+
+@media (max-width: 860px) {
+  .hall-solo,
+  .hall-solo--reversed {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .hall-solo--reversed .hall-solo__canvas,
+  .hall-solo--reversed .hall-placard {
+    order: initial;
+    justify-self: start;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .hall-pair {
+    grid-template-columns: 1fr;
+    gap: 52px;
+  }
+}
+
+/* Lightbox viewer */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(24, 26, 31, 0.94);
+  color: #f3f1ec;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(16px, 3vw, 32px);
+  animation: pageFadeIn 280ms var(--ease-calm) both;
+}
+
+.lightbox__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lightbox__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lightbox__zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(243, 241, 236, 0.16);
+}
+
+.lightbox__zoom-label {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(243, 241, 236, 0.85);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 8px;
+  cursor: pointer;
+  min-width: 52px;
+  text-align: center;
+}
+
+.lightbox__zoom-label:hover {
+  color: #fff;
+}
+
+.lightbox__counter {
+  font-size: 0.85rem;
+  color: rgba(243, 241, 236, 0.65);
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox__btn {
+  appearance: none;
+  border: 1px solid rgba(243, 241, 236, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f3f1ec;
+  border-radius: 99px;
+  padding: 7px 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  transition: background-color 240ms ease;
+}
+
+.lightbox__btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.lightbox__btn--circle {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+}
+
+.lightbox__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px clamp(56px, 6vw, 84px);
+}
+
+.lightbox__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.lightbox__arrow--prev {
+  left: clamp(14px, 2.5vw, 32px);
+}
+
+.lightbox__arrow--next {
+  right: clamp(14px, 2.5vw, 32px);
+}
+
+.lightbox__img-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.lightbox__img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 2px;
+  transform-origin: center center;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox__bottom {
+  max-width: 780px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.lightbox__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+
+.lightbox__series {
+  font-size: 0.86rem;
+  color: rgba(243, 241, 236, 0.68);
+  margin: 0;
+}
+
+.lightbox__note {
+  margin: 10px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: rgba(243, 241, 236, 0.86);
+  max-width: 580px;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  .lightbox__stage {
+    padding-inline: 0;
+  }
+  .lightbox__arrow {
+    width: 36px;
+    height: 36px;
+    background: rgba(24, 26, 31, 0.65);
+  }
+  .lightbox__arrow--prev {
+    left: 10px;
+  }
+  .lightbox__arrow--next {
+    right: 10px;
+  }
+}

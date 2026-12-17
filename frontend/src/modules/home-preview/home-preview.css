@@ -1,0 +1,160 @@
+.diptych {
+  padding-block: clamp(68px, 10vw, 128px);
+  background-color: var(--bg-paper);
+}
+
+.diptych__intro {
+  max-width: 540px;
+  margin: 0 auto clamp(48px, 7vw, 84px);
+  text-align: center;
+}
+
+.diptych__eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 12px;
+}
+
+.diptych__heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 500;
+  color: var(--ink-indigo);
+  margin: 0;
+}
+
+.diptych__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(40px, 6vw, 92px);
+  align-items: start;
+}
+
+.diptych__window-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-plum);
+  margin: 0 0 20px;
+}
+
+.diptych__paintings {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.diptych__painting-figure {
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.diptych__painting-frame {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: transparent;
+  border: none;
+  box-shadow:
+    0 12px 30px rgba(28, 30, 34, 0.08),
+    0 2px 6px rgba(28, 30, 34, 0.04);
+  transition: box-shadow 500ms var(--ease-calm);
+}
+
+.diptych__painting-frame:hover {
+  box-shadow:
+    0 16px 38px rgba(28, 30, 34, 0.12),
+    0 3px 8px rgba(28, 30, 34, 0.06);
+}
+
+.diptych__painting-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+  transition: transform 700ms var(--ease-calm), opacity 500ms var(--ease-calm);
+}
+
+.diptych__painting-frame:hover .diptych__painting-img {
+  transform: scale(1.012);
+}
+
+.diptych__painting-caption {
+  margin-top: 13px;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.diptych__painting-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.diptych__painting-series {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+/* Keep featured paintings aligned along the same left axis */
+
+.diptych__poem-card {
+  padding: clamp(24px, 4vw, 44px);
+  background: var(--bg-paper-warm);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+}
+
+.diptych__poem-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 500;
+  color: var(--ink-indigo);
+  margin: 0 0 22px;
+}
+
+.diptych__poem-body {
+  font-family: var(--font-poetry);
+  font-size: clamp(1.02rem, 1.25vw, 1.12rem);
+  line-height: 1.85;
+  color: var(--ink-primary);
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+.diptych__poem-year {
+  margin-top: 22px;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.diptych__cta {
+  margin-top: 28px;
+}
+
+.diptych__empty {
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  padding: 20px 0;
+}
+
+@media (max-width: 900px) {
+  .diptych__grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+}

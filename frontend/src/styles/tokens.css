@@ -1,0 +1,31 @@
+:root {
+  /* Balanced palette from reference: warm sunset ochre/peach, deep indigo, muted plum, calm paper */
+  --bg-paper: #fbf9f5;
+  --bg-paper-warm: #f3ede3;
+  --bg-gallery: #f4f2ec;
+  --bg-lightbox: #1b1e24;
+
+  --ink-primary: #23252a;
+  --ink-secondary: #5e636d;
+  --ink-muted: #848994;
+  --ink-indigo: #1d4b63;
+
+  --accent-sunset: #c98f5b;
+  --accent-peach: #e8c7a6;
+  --accent-plum: #6c5578;
+  --accent-plum-soft: #9683a1;
+
+  --border-hairline: rgba(35, 37, 42, 0.1);
+  --border-ornament: rgba(116, 110, 102, 0.28);
+
+  --font-display: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-poetry: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-slow: 800ms;
+  --dur-mid: 450ms;
+
+  --container-max: 1180px;
+  --nav-height: clamp(72px, 6.5vw, 82px);
+}
